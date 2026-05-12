@@ -1,0 +1,140 @@
+:root {
+    --bg-base: #050914;
+    --panel-bg: rgba(15, 23, 42, 0.6);
+    --border-color: rgba(56, 189, 248, 0.2);
+    --accent: #38bdf8;
+    --accent-glow: rgba(56, 189, 248, 0.5);
+    --danger: #ef4444;
+    --danger-glow: rgba(239, 68, 68, 0.6);
+    --warning: #f59e0b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+}
+
+/* Base & Scrollbars */
+body {
+    background-color: var(--bg-base);
+    background-image: radial-gradient(circle at 50% 0%, #0f172a 0%, #050914 100%);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
+
+/* Layout */
+.dashboard {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 15px;
+    box-sizing: border-box;
+    gap: 15px;
+}
+
+.glass-panel {
+    background: var(--panel-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* Header */
+header { padding: 15px 25px; }
+.header-content { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; }
+.biohazard { color: var(--warning); text-shadow: 0 0 10px var(--warning); font-size: 1.8rem; }
+.accent { color: var(--accent); }
+
+/* Main Grid */
+.main-grid {
+    display: grid;
+    grid-template-columns: 350px 1fr 300px;
+    gap: 15px;
+    flex-grow: 1;
+    min-height: 0;
+}
+
+/* Panels */
+.side-panel, .activity-panel { padding: 20px; display: flex; flex-direction: column; overflow-y: auto; }
+.map-panel { overflow: hidden; position: relative; padding: 2px; }
+#map { height: 100%; width: 100%; border-radius: 10px; background: #000; filter: contrast(1.1) brightness(0.9); }
+
+/* Typography & Forms */
+h3 { color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 0; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; }
+.glow-text { text-shadow: 0 0 20px var(--danger-glow); }
+.danger-text { color: var(--danger); }
+.stat-hero { text-align: center; margin-bottom: 20px; }
+.stat-hero h1 { font-size: 4rem; margin: 0; line-height: 1; }
+
+.input-group { margin-bottom: 15px; }
+.input-row { display: flex; gap: 10px; }
+.input-row .input-group { flex: 1; }
+label { display: block; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 5px; }
+
+input, select {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-color);
+    color: white;
+    padding: 10px;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-family: inherit;
+    transition: 0.3s;
+}
+input:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 15px var(--accent-glow); }
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+.primary-btn { background: var(--accent); color: #000; box-shadow: 0 0 15px var(--accent-glow); }
+.primary-btn:hover { background: #fff; transform: translateY(-2px); }
+.danger-btn { background: rgba(239, 68, 68, 0.2); color: var(--danger); border: 1px solid var(--danger); padding: 8px 15px; width: auto; font-size: 0.8rem; }
+.danger-btn:hover { background: var(--danger); color: #fff; box-shadow: 0 0 15px var(--danger-glow); }
+
+/* Activity Log */
+.log-entry {
+    background: rgba(0,0,0,0.3);
+    border-left: 3px solid var(--accent);
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    font-size: 0.85rem;
+    animation: slideIn 0.3s ease-out;
+}
+.log-entry.Fatal { border-left-color: var(--danger); }
+.log-entry.Suspected { border-left-color: var(--warning); }
+.log-time { color: var(--text-muted); font-size: 0.7rem; display: block; margin-bottom: 4px; }
+
+/* Custom Map Marker Animation (The Radar Pulse) */
+.radar-marker { position: relative; }
+.radar-core { width: 12px; height: 12px; background: var(--danger); border-radius: 50%; position: absolute; top: 6px; left: 6px; box-shadow: 0 0 10px var(--danger); }
+.radar-ring { width: 24px; height: 24px; border: 2px solid var(--danger); border-radius: 50%; position: absolute; top: 0; left: 0; animation: radar-pulse 2s infinite ease-out; }
+
+.status-Suspected .radar-core { background: var(--warning); box-shadow: 0 0 10px var(--warning); }
+.status-Suspected .radar-ring { border-color: var(--warning); }
+
+@keyframes radar-pulse {
+    0% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(2.5); opacity: 0; }
+}
+@keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+
+/* Toast Notifications */
+#toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+.toast { background: rgba(15, 23, 42, 0.9); border: 1px solid var(--accent); color: white; padding: 15px 20px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.5); animation: slideIn 0.3s ease-out; backdrop-filter: blur(5px); }

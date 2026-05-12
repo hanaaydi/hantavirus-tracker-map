@@ -1,0 +1,16 @@
+body {
+  background-color: #f4f7f6;
+  color: #333;
+  margin: 0;
+}
+
+h1 {
+  color: #2c3e50;
+  border-bottom: 2px solid #e74c3c;
+  padding-bottom: 10px;
+}
+
+.leaflet-container {
+  border: 2px solid #ccc;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
